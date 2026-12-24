@@ -16,11 +16,11 @@ Author: **Filippo Schinelli**, course *Introducción a la Robótica Inteligente*
 
 The robot must find dirty rooms (red light), approach them, clean them with an expanding spiral and mark them as clean (blue light). Throughout the mission it monitors two resources. The battery drains continuously; the detergent is used only while cleaning. When either drops below a threshold, the robot heads to the charging station (yellow light and black floor patch) and stays there until both are full.
 
-<p align="center"><img src="docs/figures/p1_architecture.jpg" width="80%"></p>
+<p align="center"><img src="evolutionary-robotics-epuck/docs/figures/p1_architecture.jpg" width="80%"></p>
 
 Five behaviours (AvoidObstacles, EmergencyRefill, SanitizeRoom, FindDirtyRoom, Wander) are blended by a weighted-sum coordinator. A weighted sum alone was not enough, though. During the spiral, SanitizeRoom must silence obstacle avoidance, because the cleaning ends precisely when the robot touches the wall. At the station, EmergencyRefill must silence everything else, because even a small Wander contribution would make the robot drift off before it is full. A deliberative layer adds a 20 × 20 occupancy grid (15 cm cells), a topological record of each room's state, and A* planning towards the nearest dirty room or the station.
 
-<p align="center"><img src="docs/figures/p1_refill.jpg" width="80%"></p>
+<p align="center"><img src="evolutionary-robotics-epuck/docs/figures/p1_refill.jpg" width="80%"></p>
 
 The plot above shows a full mission. The battery falls linearly and the detergent in steps during each cleaning. Around t ≈ 690 s both are low, so the robot docks on the black patch, refills, and only then resumes work.
 
@@ -40,8 +40,8 @@ F = mean(φ) · (1 − min(collisions, 10) / 10)
 Because it is a product, any term that hits zero wipes out the step: touching a wall or standing still earns nothing. The square root on the battery is concave, so charging is worth a lot when the battery is nearly empty and little when it is full. This pushes the robot to recharge without camping on the station. The squared blue-light term rewards above all the last stretch towards the goal.
 
 <p align="center">
-  <img src="docs/figures/p2_battery_static.jpg" width="49%">
-  <img src="docs/figures/p2_battery_ctrnn.jpg" width="49%">
+  <img src="evolutionary-robotics-epuck/docs/figures/p2_battery_static.jpg" width="49%">
+  <img src="evolutionary-robotics-epuck/docs/figures/p2_battery_ctrnn.jpg" width="49%">
 </p>
 
 In the plots, green is the battery and blue is the closeness to the goal. On the left, the **static network** in a simple arena settles into a rigid limit cycle with a period of about 26 steps; its battery never drops below 0.41. On the right, the **CTRNN** in a maze with dead ends shows a more flexible cycle of variable length with multiple top-ups. It does run the battery flat in about 6% of the steps.

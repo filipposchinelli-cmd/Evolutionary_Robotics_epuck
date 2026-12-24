@@ -93,10 +93,6 @@ In Part II, the neural experiments are evolved with `-e` and then replayed with 
 
 The experiment numbers depend on how the experiments are registered in your IRSIM `main.cpp`. The evolved best chromosomes were not preserved in the original project folder, so reproducing the controllers requires running the evolution again.
 
-## Notes
-
-This repository and the report were put together after the course from the original code, parameter files and logs. Where the original course reports and the code disagreed, the report follows the code and says so explicitly. The IRSIM simulator and the course materials belong to their respective authors and are not redistributed here.
-
 ## References
 
 - Arkin, R. C. (1989). Motor schema-based mobile robot navigation. *The International Journal of Robotics Research*, 8(4), 92–112.

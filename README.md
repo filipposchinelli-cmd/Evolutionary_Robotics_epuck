@@ -7,9 +7,8 @@ In **Part I** every decision is written by hand. A simulated e-puck sanitises fi
 In **Part II** no rule is written at all. A genetic algorithm evolves the weights of a feedforward neural network and of a continuous-time recurrent neural network (CTRNN). The task is to explore towards a goal without draining the battery, and an "explore, recharge, repeat" strategy emerges purely from the shape of the fitness function.
 
 📄 **Full report:** [English](report/IRIN_report_EN.pdf) · [Italiano](report/IRIN_report_IT.pdf)
-🖼️ **Visual summary:** [carousel (EN)](carousel/carousel_EN.pdf) · [carosello (IT)](carousel/carousel_IT.pdf)
 
-Authors: **Filippo Schinelli**, course *Introducción a la Robótica Inteligente*, academic year 2025/26.
+Author: **Filippo Schinelli**, course *Introducción a la Robótica Inteligente*, academic year 2025/26.
 
 ---
 
